@@ -53,7 +53,7 @@ pas de prédire *qui va churner*, mais qui répond à la vraie question business
 
 ---
 
-## 💎 Valeur ajoutée — les 3 différenciateurs
+## Valeur ajoutée
 
 Le churn prédictif classique est un sujet banal. ChurnScope va **3 couches plus loin** :
 
@@ -96,7 +96,7 @@ CLV       = avg_order_value × orders_per_month × margin × months_remaining
 
 ---
 
-## 🧭 Architecture — vue simplifiée
+## Architecture — vue simplifiée
 
 ```mermaid
 flowchart LR
