@@ -1,0 +1,45 @@
+# === Données (jamais versionnées) ===
+data/*
+!data/.gitkeep
+*.parquet
+*.delta/
+*.avro
+mlruns/
+
+# === Python ===
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# === Env & secrets ===
+.env
+.env.*
+!.env.example
+
+# === IDE ===
+.vscode/
+.idea/
+*.swp
+
+# === OS ===
+.DS_Store
+Thumbs.db
+
+# === Logs & runtime ===
+logs/
+*.log
+airflow/logs/
+airflow/airflow.cfg
+
+# === Spark ===
+spark-warehouse/
+metastore_db/
+derby.log
+
+# === Docker volumes bind ===
+data/postgres/
+data/kafka/
+data/airflow/
