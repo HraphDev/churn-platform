@@ -392,7 +392,7 @@ réelle utilisée.
 
 ---
 
-**Auteurs** — Trinôme _BigData_ · 2025
+**Auteurs** — BOUHIA X BELHAFIANE X BENTALHA · 2025
 
 > *« Ne vous contentez pas de prédire le churn. Décidez sur qui agir, pour quel ROI,
 > et adaptez-vous automatiquement. »*
