@@ -55,7 +55,7 @@ pas de prédire *qui va churner*, mais qui répond à la vraie question business
 
 ## Valeur ajoutée
 
-Le churn prédictif classique est un sujet banal. ChurnScope va **3 couches plus loin** :
+ChurnScope va **3 couches plus loin** :
 
 ### 1. Uplift modeling (ML causal) — « sur qui agir »
 
