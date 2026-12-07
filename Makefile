@@ -84,12 +84,21 @@ connector-status:
 
 # ─── Spark jobs ────────────────────────────────────────────────
 .PHONY: bronze
+.PHONY: bronze
 bronze:
 	docker exec -it churn-spark /opt/spark/bin/spark-submit \
-		--master spark://spark:7077 \
+		--master local[*] \
 		--conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension \
 		--conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog \
 		/opt/spark-apps/bronze_ingest.py
+
+.PHONY: silver
+silver:
+	docker exec -it churn-spark /opt/spark/bin/spark-submit \
+		--master local[*] \
+		--conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension \
+		--conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog \
+		/opt/spark-apps/silver_transform.py
 
 .PHONY: bronze-stream
 bronze-stream:
@@ -98,7 +107,13 @@ bronze-stream:
 		--conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension \
 		--conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog \
 		/opt/spark-apps/bronze_stream_clicks.py
-
+.PHONY: gold
+gold:
+	docker exec -it churn-spark /opt/spark/bin/spark-submit \
+		--master local[*] \
+		--conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension \
+		--conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog \
+		/opt/spark-apps/gold_features_clv.py
 # ─── Tests rapides ─────────────────────────────────────────────
 .PHONY: test-pg
 test-pg:
@@ -128,6 +143,15 @@ help:
 	@echo "── Spark ──"
 	@echo "  make bronze        → Job Spark Bronze (batch)"
 	@echo "  make bronze-stream → Job Spark Bronze (streaming)"
+	@echo "  make silver        → Job Spark Silver (nettoyage + Great Expectations)"
 	@echo ""
 	@echo "── Maintenance ──"
 	@echo "  make ps · make logs · make down · make reset"
+
+.PHONY: train-churn
+train-churn:
+	docker exec -it churn-spark /opt/spark/bin/spark-submit \
+		--master local[*] \
+		--conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension \
+		--conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog \
+		/opt/spark-apps/train_churn_model.py

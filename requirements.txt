@@ -1,0 +1,23 @@
+# requirements.txt — compatible Python 3.11
+# (pip install -r requirements.txt dans le venv)
+
+# Core data
+pandas==2.2.1
+numpy==1.26.4
+
+# Postgres — psycopg3 (moderne, wheels 3.11 OK, remplace psycopg2)
+psycopg[binary]==3.1.18
+SQLAlchemy==2.0.29
+
+# Génération de données
+faker==24.2.0
+
+# Kafka
+kafka-python==2.0.2
+
+# Utils
+python-dotenv==1.0.1
+requests==2.31.0
+
+# Qualité — Great Expectations (version stable 3.11)
+great-expectations==0.18.12
