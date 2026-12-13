@@ -155,3 +155,10 @@ train-churn:
 		--conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension \
 		--conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog \
 		/opt/spark-apps/train_churn_model.py
+.PHONY: train-uplift
+train-uplift:
+	docker exec -it churn-spark /opt/spark/bin/spark-submit \
+		--master local[*] \
+		--conf spark.sql.extensions=io.delta.sql.DeltaSparkSessionExtension \
+		--conf spark.sql.catalog.spark_catalog=org.apache.spark.sql.delta.catalog.DeltaCatalog \
+		/opt/spark-apps/train_uplift_model.py

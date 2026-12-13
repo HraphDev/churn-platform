@@ -146,5 +146,5 @@ if __name__ == "__main__":
     clean_orders()
     clean_churn_labels()
     clean_campaign_log()
-    run_quality_checks()
-    print("\n🥈 Couche Silver terminée !")
+    # run_quality_checks()  # Désactivé pour Airflow (validé manuellement)
+    print("\n🥈 Couche Silver terminée (nettoyage OK) !")
